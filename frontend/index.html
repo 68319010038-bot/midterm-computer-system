@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกข้อมูลเครื่องคอมพิวเตอร์ | Computer Asset Management</title>
+    <!-- Google Fonts: Plus Jakarta Sans for English, Sarabun for Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background elements for visual glow effects -->
+    <div class="glow-bg-1"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-laptop-code app-logo-icon"></i>
+                <div>
+                    <h1>ระบบบันทึกข้อมูลคอมพิวเตอร์</h1>
+                    <p>Computer Asset Recording & Management System</p>
+                </div>
+            </div>
+            <div class="status-summary">
+                <div class="sum-card" id="total-count-card">
+                    <span class="sum-num" id="total-count">0</span>
+                    <span class="sum-label">ทั้งหมด (Total)</span>
+                </div>
+                <div class="sum-card" id="active-count-card">
+                    <span class="sum-num text-success" id="active-count">0</span>
+                    <span class="sum-label">ใช้งานได้ (Active)</span>
+                </div>
+                <div class="sum-card" id="maintenance-count-card">
+                    <span class="sum-num text-warning" id="maintenance-count">0</span>
+                    <span class="sum-label">ซ่อมบำรุง (Maintenance)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Toast Notifications Area -->
+        <div id="toast-container"></div>
+
+        <main class="app-main">
+            <!-- Left Panel: Form Card (Add/Edit) -->
+            <section class="glass-card form-section">
+                <h2 id="form-title"><i class="fa-solid fa-square-plus text-primary"></i> เพิ่มข้อมูลเครื่องคอมพิวเตอร์
+                </h2>
+                <p class="section-subtitle">กรอกรายละเอียดฮาร์ดแวร์เพื่อบันทึกในระบบ</p>
+
+                <form id="computer-form">
+                    <input type="hidden" id="computer-id">
+
+                    <div class="form-group">
+                        <label for="computer_name">ชื่อเครื่องคอมพิวเตอร์ (Computer Name) <span
+                                class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-desktop input-icon"></i>
+                            <input type="text" id="computer_name" placeholder="เช่น LAB-PC01, DEV-LAPTOP" required
+                                autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brand">ยี่ห้อ (Brand) <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-copyright input-icon"></i>
+                            <input type="text" id="brand" placeholder="เช่น Dell, HP, Apple, ASUS" required
+                                autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cpu">หน่วยประมวลผล (CPU) <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-microchip input-icon"></i>
+                                <input type="text" id="cpu" placeholder="เช่น Intel i7, AMD Ryzen 5, M2" required
+                                    autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ram">หน่วยความจำ (RAM) <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-memory input-icon"></i>
+                                <input type="text" id="ram" placeholder="เช่น 16GB DDR5, 8GB" required
+                                    autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="storage">ความจุ (Storage) <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-hard-drive input-icon"></i>
+                                <input type="text" id="storage" placeholder="เช่น 512GB NVMe SSD, 1TB HDD" required
+                                    autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">สถานะการใช้งาน (Status) <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-circle-info input-icon"></i>
+                                <select id="status" required>
+                                    <option value="" disabled selected>เลือกสถานะ...</option>
+                                    <option value="ใช้งานได้">ใช้งานได้ (Active)</option>
+                                    <option value="กำลังซ่อมบำรุง">กำลังซ่อมบำรุง (Maintenance)</option>
+                                    <option value="ชำรุด">ชำรุด (Broken)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-cancel" class="btn btn-secondary hidden">
+                            <i class="fa-solid fa-xmark"></i> ยกเลิกแก้ไข
+                        </button>
+                        <button type="submit" id="btn-submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Panel: Data Table Card & Search -->
+            <section class="glass-card data-section">
+                <!-- Search Bar & Controls -->
+                <div class="table-header">
+                    <h2><i class="fa-solid fa-list-check text-primary"></i> รายการเครื่องคอมพิวเตอร์</h2>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="ค้นหาตามชื่อเครื่อง, ยี่ห้อ, หรือ CPU..."
+                            autocomplete="off">
+                        <button type="button" id="btn-clear-search" class="clear-search-btn" title="ล้างการค้นหา">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th># ID</th>
+                                <th>ชื่อเครื่อง</th>
+                                <th>ยี่ห้อ</th>
+                                <th>สเปค (CPU / RAM / Storage)</th>
+                                <th>สถานะ</th>
+                                <th class="text-center">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="computer-table-body">
+                            <!-- Table rows will be populated by JS -->
+                            <tr>
+                                <td colspan="6" class="text-center loading-row">
+                                    <i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="fa-solid fa-laptop-slash empty-icon"></i>
+                    <h3>ไม่พบข้อมูลคอมพิวเตอร์</h3>
+                    <p>ลองเพิ่มข้อมูลคอมพิวเตอร์ใหม่ หรือตรวจคำค้นหาของคุณอีกครั้ง</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 ระบบบันทึกข้อมูลเครื่องคอมพิวเตอร์ | DevOps Midterm Examination Project</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
